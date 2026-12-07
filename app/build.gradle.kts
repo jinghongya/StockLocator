@@ -1,17 +1,9 @@
-import java.util.Properties
-
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.android")
     id("org.jetbrains.kotlin.plugin.compose")
     id("org.jetbrains.kotlin.plugin.serialization")
     id("com.google.devtools.ksp")
-}
-
-// 从 local.properties 读内置凭据（该文件不入版本库）；缺失时留空 = 未内置
-val localProps = Properties().apply {
-    val f = rootProject.file("local.properties")
-    if (f.exists()) f.inputStream().use { load(it) }
 }
 
 android {
@@ -22,13 +14,11 @@ android {
         applicationId = "com.cw.stocklocator"
         minSdk = 26
         targetSdk = 35
-        versionCode = 37
-        versionName = "1.0.36"
+        versionCode = 38
+        versionName = "1.0.37"
         vectorDrawables { useSupportLibrary = true }
         // 只保留真机 ABI：x86/x86_64 的 ML Kit 原生库约 22MB，纯属模拟器死重
         ndk { abiFilters += listOf("arm64-v8a", "armeabi-v7a") }
-        // 内置云端识标凭据：DEEPSEEK_API_KEY 从 local.properties 读（不入源码），缺失时为空 = 未内置
-        buildConfigField("String", "DEEPSEEK_API_KEY", "\"${localProps.getProperty("DEEPSEEK_API_KEY").orEmpty()}\"")
         buildConfigField("String", "DEEPSEEK_BASE_URL", "\"https://api.deepseek.com\"")
         buildConfigField("String", "DEEPSEEK_MODEL", "\"deepseek-flash\"")
     }

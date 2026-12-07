@@ -173,7 +173,7 @@ fun SettingsScreen(
                         enabled = key.isNotBlank()
                     )
                 }
-                HintText("Key 已内置（留空即用）；自定义值以 Android Keystore 加密落盘，调用失败自动降级本地识别。")
+                HintText("Key 留空 = 只用本地离线识别（选了云端也会自动回落到本地）；填入的 Key 以 Android Keystore 加密落盘，调用失败同样自动降级。")
 
                 // ── 交互 ──
                 SectionLabel("交互")

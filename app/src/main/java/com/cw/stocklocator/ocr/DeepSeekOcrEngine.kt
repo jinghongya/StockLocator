@@ -253,7 +253,5 @@ class DeepSeekOcrEngine {
         /** 内置模型 / 域名由 build.gradle.kts 注入（BuildConfig），改模型只改那一处。 */
         val DEFAULT_MODEL: String = BuildConfig.DEEPSEEK_MODEL
         val DEFAULT_BASE_URL: String = BuildConfig.DEEPSEEK_BASE_URL
-        /** 团队内置 Key（来自 local.properties，未配置时为空串）。 */
-        val BUILT_IN_KEY: String = BuildConfig.DEEPSEEK_API_KEY
     }
 }

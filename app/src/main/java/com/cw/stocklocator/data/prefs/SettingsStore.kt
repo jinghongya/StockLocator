@@ -51,8 +51,7 @@ class SettingsStore(private val context: Context) {
     val settings: Flow<AppSettings> = context.settingsDataStore.data.map { p ->
         AppSettings(
             ocrMode = if (p[Keys.OCR_MODE] == OcrMode.GEMINI.name) OcrMode.GEMINI else OcrMode.MLKIT,
-            geminiKey = Crypto.decrypt(p[Keys.GEMINI_KEY_ENC].orEmpty())
-                .ifBlank { DeepSeekOcrEngine.BUILT_IN_KEY },
+            geminiKey = Crypto.decrypt(p[Keys.GEMINI_KEY_ENC].orEmpty()),
             geminiBaseUrl = normalizeBaseUrl(p[Keys.GEMINI_BASE_URL]),
             autoFocusKeyboard = p[Keys.AUTO_FOCUS] ?: true,
             haptics = p[Keys.HAPTICS] ?: true
