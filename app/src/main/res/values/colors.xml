@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="app_background">#F2F2F7</color>
+    <color name="brand_blue">#007AFF</color>
+    <!-- 图标底色口径与品牌主色一致（实际图标底层用 @drawable/ic_launcher_background 的渐变） -->
+    <color name="ic_launcher_background">#000000</color>
+</resources>

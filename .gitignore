@@ -1,0 +1,51 @@
+# ============================================================
+# 仓位速查（StockLocator）仓库忽略规则
+# 目的：只提交源码与工程配置，绝不提交密钥、构建产物、本机私有数据
+# ============================================================
+
+# ---------- 1. 密钥与私有凭据（最高优先级：漏一个就等于公开） ----------
+# local.properties 含 sdk.dir 与 DEEPSEEK_API_KEY 明文，必须留在本机
+local.properties
+keystore.properties
+*.jks
+*.keystore
+# 例外：Android 默认调试证书（若有）不算机密，但本项目未使用，保留说明
+!debug.keystore
+
+# ---------- 2. 构建产物 / 构建缓存 ----------
+build/
+.gradle/
+.kotlin/
+captures/
+.externalNativeBuild/
+.cxx/
+*.apk
+*.aab
+*.ap_
+*.dex
+*.class
+*.hprof
+
+# ---------- 3. IDE / 编辑器 ----------
+.idea/
+*.iml
+.vscode/
+.DS_Store
+Thumbs.db
+
+# ---------- 4. 本机业务数据与临时导出 ----------
+# 物料仓库真实表格、数据库、导出文件一律不进版本库
+*.db
+*.db-wal
+*.db-shm
+*.xlsx
+*.xls
+*.csv
+# 若将来确实需要把某个测试样例表纳入仓库，用强制添加：
+#   git add -f app/src/test/resources/样例.xlsx
+
+# ---------- 5. 日志与临时文件 ----------
+*.log
+*.tmp
+*.bak
+*.orig

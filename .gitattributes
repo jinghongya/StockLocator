@@ -1,0 +1,15 @@
+# 统一行尾策略：避免 Windows 检出后 gradlew（shell 脚本）变成 CRLF 而无法在 macOS/Linux 执行
+* text=auto
+
+# Windows 批处理必须是 CRLF
+*.bat text eol=crlf
+
+# Shell 脚本必须是 LF（防止 bad interpreter 报错）
+*.sh  text eol=lf
+gradlew text eol=lf
+
+# 二进制文件不要做行尾转换
+*.jar binary
+*.png binary
+*.webp binary
+*.jpg binary

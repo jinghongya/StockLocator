@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  桌面图标前景：倒置水滴 = 地图定位针（圆头在上、尖角朝下），针心镂空露出黑底。
+  取色 #FF9500（LocationAmber，与卡片上的储位胶囊同色，语义=储位定位点），黑底对比 9.5:1。
+  几何：圆心 (54,44) R15，针尖 (54,80)，两条切线与圆相切于 (54±13.64, 50.25)，
+       切角 φ=acos(15/36)=65.4°；针心孔 r5.4 @(54,44)。
+  外接盒 30×51，最远点（针尖、圆头顶）距画布中心 (54,54) 约 26dp，落在 66dp 安全圆（半径 33dp）内。
+  一个 <path> 两条子路径 + evenOdd：实心水滴 + 镂空针心，无需额外遮罩层。
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillColor="#FFFF9500"
+        android:fillType="evenOdd"
+        android:pathData="M67.64,50.25 A15,15 0 1 0 40.36,50.25 L54,80 Z M54,38.6 A5.4,5.4 0 1 1 53.99,38.6 Z" />
+</vector>
